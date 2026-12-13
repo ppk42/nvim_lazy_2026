@@ -5,8 +5,8 @@ vim.opt.softtabstop = 3
 vim.opt.wrap = false
 vim.opt.textwidth = 78
 vim.opt.formatoptions:remove({
-  "t",
-  "c",
+	"t",
+	"c",
 })
 vim.opt.number = true
 vim.opt.relativenumber = true
