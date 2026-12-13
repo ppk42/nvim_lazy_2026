@@ -87,6 +87,22 @@ for _, picker in ipairs(telescope_pickers) do
 	map_telescope(picker[1], picker[2], picker[3], picker[4])
 end
 
+vim.keymap.set("n", "<leader>fW", function()
+	local root = vim.fs.root(0, ".git")
+	if not root then
+		vim.notify("Kein Git-Worktree gefunden", vim.log.levels.WARN)
+		return
+	end
+
+	require("telescope.builtin").live_grep({
+		cwd = root,
+		additional_args = { "--hidden", "--no-ignore" },
+		glob_pattern = "!.git",
+	})
+end, {
+	desc = "Text im Git-Worktree suchen",
+})
+
 vim.keymap.set("n", "<leader>fT", "<cmd>TodoTelescope<cr>", {
 	desc = "TODOs suchen",
 })
